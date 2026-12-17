@@ -1,0 +1,25 @@
+# XcodeGen spec (github.com/yonaskolb/XcodeGen, free): run `xcodegen` in this folder to make PocketSeismo.xcodeproj.
+# Not built yet: needs a Mac with Xcode. See App/README.md.
+name: PocketSeismo
+options:
+  bundleIdPrefix: cl.lukascs
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  PocketSeismo:
+    path: ..
+targets:
+  PocketSeismo:
+    type: application
+    platform: iOS
+    sources: [PocketSeismo]
+    dependencies:
+      - package: PocketSeismo
+        product: SeismoKit
+    info:
+      path: PocketSeismo/Info.plist
+      properties:
+        CFBundleDisplayName: PocketSeismo
+        UILaunchScreen: {}
+        NSMotionUsageDescription: PocketSeismo reads the motion sensor to detect shaking from earthquakes.
+        UIRequiredDeviceCapabilities: [accelerometer, gyroscope, magnetometer]
