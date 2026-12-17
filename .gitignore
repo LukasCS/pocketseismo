@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+App/PocketSeismo/Info.plist
+__pycache__/
+*.pyc
+.DS_Store
