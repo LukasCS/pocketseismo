@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketSeismo: quake detection in Swift (replay of a recorded run)</title>
+<meta name="description" content="A phone-sized seismometer in Swift: band-pass filter, STA/LTA trigger, P and S picks and a local magnitude. This page plays back a recorded run of the Swift code.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PocketSeismo</h1>
+  <p class="lead">Detects a quake in a phone's motion sensor and estimates its magnitude: band-pass filter, STA/LTA
+  trigger, P and S arrival picks, distance from the S&minus;P time, and a Wood-Anderson local magnitude. Written in Swift.</p>
+  <p class="recorded" id="recorded">Recording of a real run.</p>
+</header>
+<main>
+  <section class="controls">
+    <label>Recording <select id="scenario"></select></label>
+    <button id="play" type="button">Play</button>
+    <button id="restart" type="button">Restart</button>
+    <label>Speed <select id="speed"><option value="1">1&times;</option><option value="4" selected>4&times;</option><option value="10">10&times;</option></select></label>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time in the recording">
+    <span id="clock">0.0 s</span>
+  </section>
+  <p class="note" id="note"></p>
+  <div class="stage">
+    <canvas id="traces" width="900" height="440" aria-label="Recorded traces and the trigger ratio"></canvas>
+    <section class="found">
+      <h2>What the Swift code found</h2>
+      <table>
+        <thead><tr><th></th><th>Found</th><th id="truthHead">True value</th></tr></thead>
+        <tbody id="found"></tbody>
+      </table>
+      <p class="hint">Traces: each axis after the 1 to 20 Hz band-pass. The trigger fires when STA/LTA rises above
+      "on"; S, distance and magnitude are worked out when it falls below "off".</p>
+    </section>
+  </div>
+  <section class="numbers" id="numbers"></section>
+</main>
+<footer>
+  <p>Source, tests and the one-command check: github.com/LukasCS/pocketseismo. Real recording: ObsPy example data,
+  station RJOB of the Bavarian seismic network. Magnitude formula: IASPEI 2013 standard for local magnitude.</p>
+</footer>
+<output id="state" hidden></output>
+<script src="app.js"></script>
+</body>
+</html>

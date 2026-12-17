@@ -1,0 +1,27 @@
+:root { color-scheme: dark; --bg: #0e1116; --panel: #161b22; --text: #e6edf3; --muted: #9aa5b1; --line: #2d333b; --accent: #f0b429; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main, footer { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 12px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+.lead { margin: 0 0 8px; color: var(--muted); max-width: 980px; }
+.recorded { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); background: #2a2110; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); padding: 10px 12px; border-radius: 8px; }
+.controls label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+select, button { background: #21262d; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; }
+button { cursor: pointer; }
+#scrub { flex: 1; min-width: 200px; }
+#clock { font-variant-numeric: tabular-nums; min-width: 70px; text-align: right; }
+.note { color: var(--muted); margin: 8px 0; font-size: 14px; }
+canvas { width: 100%; height: auto; background: #0a0d12; border: 1px solid var(--line); border-radius: 8px; display: block; }
+.found, .numbers { background: var(--panel); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+table { border-collapse: collapse; }
+td, th { padding: 3px 14px 3px 0; white-space: nowrap; text-align: left; font-variant-numeric: tabular-nums; }
+th { color: var(--muted); font-weight: 600; }
+td.wait { color: var(--muted); }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 20px; margin-top: 12px; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; align-items: start; }
+.stage .found { margin-top: 0; }
+.hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+@media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
