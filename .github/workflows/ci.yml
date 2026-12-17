@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
+        with:
+          swift-version: '6.2'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install the checkers
+        run: |
+          python -m pip install playwright==1.66.0 obspy==1.4.2 "setuptools<81"
+          python -m playwright install --with-deps chromium
+      - run: swift --version
+      - name: Swift tests, fresh run against the recording, page in a browser (tools/see_it_run.py)
+        run: python tools/see_it_run.py
+      - name: Re-measure the README numbers against ObsPy and SciPy (tools/prove.py)
+        run: python tools/prove.py
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  iphone-app:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the iPhone app without signing
+        working-directory: App
+        run: |
+          brew install xcodegen
+          xcodegen
+          xcodebuild -project PocketSeismo.xcodeproj -scheme PocketSeismo -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: linux
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,25 @@
+  {
+    slug: 'pocketseismo',
+    row: 21,
+    skill: 'Swift',
+    name: 'PocketSeismo',
+    tagline: 'A phone-sized seismometer: detect the shaking, time the waves, estimate the magnitude.',
+    summary: [
+      'A Swift package does what a seismological agency does with one station: band-pass filters the motion, triggers on a jump in the short-term to long-term energy ratio (STA/LTA), picks the P and S arrivals, gets the distance from the time between them and estimates the local magnitude from a simulated Wood-Anderson seismograph. The page plays back a recorded run of that Swift code on a real seismograph recording and on simulated quakes, and says so at the top.',
+      'The same package is tested on Linux and used unchanged by a SwiftUI and CoreMotion iPhone app. The iPhone app is written but not built yet, because it needs a Mac, and the page is a replay because the Swift WebAssembly SDK could not be downloaded where it was made.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['Swift 6.2', 'Swift Package Manager', 'SwiftUI', 'CoreMotion', 'ObsPy', 'Playwright'],
+    live: { url: 'https://lukascs.github.io/pocketseismo/', label: 'Play the recording', embed: true, recorded: true },
+    checks: [
+      'On a real three-axis seismograph recording (station RJOB, Bavaria, ObsPy example data), the Swift band-pass matches SciPy and the Swift STA/LTA matches ObsPy to within 1e-11, with identical trigger times (tools/prove.py).',
+      '500 simulated quakes of magnitude 4 to 6 at 10 to 120 km: 284 triggered, magnitude error mean 0.02 and worst 0.19, distance error mean 0.8 km (tools/prove.py).',
+      '14 of 14 Swift tests on Linux and 11 of 11 checks of the replay page in headless Chromium. The iPhone app, SwiftWasm and a real phone in a real quake are not run yet.',
+    ],
+    shots: [
+      { file: 'pocketseismo-1', alt: 'The real RJOB recording with the trigger ratio rising when the quake arrives.' },
+      { file: 'pocketseismo-2', alt: 'A simulated magnitude 5 quake 40 km away at the moment the trigger fires.' },
+      { file: 'pocketseismo-3', alt: 'The same quake after the S wave, with the distance and magnitude found.' },
+      { file: 'pocketseismo-4', alt: 'A magnitude 5.8 quake 95 km away, with the P and S arrivals marked.' },
+    ],
+  },
