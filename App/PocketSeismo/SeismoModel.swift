@@ -25,7 +25,9 @@ final class SeismoModel {
     private let source = MotionSource()
     private var band: SectionFilter
     private var stalta: StaLta.Stream
-    private var up: [Double] = [], north: [Double] = [], east: [Double] = []
+    private var up: [Double] = []
+    private var north: [Double] = []
+    private var east: [Double] = []
     private var sinceTrigger = 0
 
     init() {
