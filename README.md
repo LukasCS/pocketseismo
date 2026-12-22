@@ -119,3 +119,13 @@ claimed for it.
 ## Licence
 
 MIT, see `LICENSE`. The RJOB recording comes from ObsPy's example data (ObsPy is LGPL-3.0).
+
+## Screenshots
+
+![Real recording rjob](shots/1-real-recording-rjob.png)
+
+![Simulated m5 trigger](shots/2-simulated-m5-trigger.png)
+
+![Simulated m5 result](shots/3-simulated-m5-result.png)
+
+![Simulated m58 95km](shots/4-simulated-m58-95km.png)
