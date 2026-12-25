@@ -8,7 +8,8 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .lead { margin: 0 0 8px; color: var(--muted); max-width: 980px; }
 .recorded { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); background: #2a2110; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); padding: 10px 12px; border-radius: 8px; }
-.controls label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+.controls label { display: flex; gap: 6px; align-items: center; color: var(--muted); max-width: 100%; }
+.controls select { min-width: 0; }
 select, button { background: #21262d; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; }
 button { cursor: pointer; }
 #scrub { flex: 1; min-width: 200px; }
